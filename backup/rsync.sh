@@ -22,7 +22,9 @@ src_excb='"/usr/src/*","/usr/ports/*","/usr/doc/*","/usr/obj/*","/compat/linux/d
 src_excf=""
 
 # Pre-set options, do not change:
-cmd_opts="-aHAXxPESh --info=progress2 --no-compress --numeric-ids --delete --delete-excluded --delete-after"
+cmd_opts="-aHAXxPESh --info=progress2 --no-compress --numeric-ids --filter='-x \$LX*' --delete --delete-excluded --delete-after"
+# --filter='-x $LX*' - filter WSL metadata on Windows files ($LXUID, $LXGID, $LXMOD, $LXDEV):
+# https://learn.microsoft.com/en-us/windows/wsl/file-permissions#wsl-metadata-on-windows-files
 
 help_usage="Usage:
 ./$prg_name [ --host hostname [ --port port ] ] --dest backup/destination/dir [ options ]"
